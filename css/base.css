@@ -1,0 +1,36 @@
+/* Reset + global defaults */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+@font-face {
+  font-family:"vazirmatn";
+  src: url(../font/Vazirmatn-Medium.ttf);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family:"vazirmatn";
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--paper);
+  display: flex;          /* â† Ø§Ø¶Ø§ÙÙ‡ */
+  flex-direction: column; /* â† Ø§Ø¶Ø§ÙÙ‡ */
+}
+
+h1, h2, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
