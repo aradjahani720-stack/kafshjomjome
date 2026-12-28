@@ -27,6 +27,9 @@ async function post(path, body, extraHeaders = {}) {
     localStorage.getItem('accessToken');
 
   try {
+    // 📤 لاگ درخواست ارسالی به کنسول
+    console.log('📤 درخواست:', path, body);
+
     const response = await fetch(`${CONFIG.API_BASE}${path}`, {
       method: 'POST',
       headers: {
@@ -42,6 +45,9 @@ async function post(path, body, extraHeaders = {}) {
 
     const payload = await response.json().catch(() => null);
 
+    // 📥 لاگ پاسخ سرور به کنسول (کد تأیید، اگر بک‌اند برگرداند، اینجا دیده می‌شود)
+    console.log('📥 پاسخ سرور:', { status: response.status, payload });
+
     if (!response.ok || !payload?.success) {
       const { message, code, ...details } = payload ?? {};
       throw new ApiError(message || 'خطای نامشخص از سمت سرور.', {
@@ -53,6 +59,9 @@ async function post(path, body, extraHeaders = {}) {
 
     return payload.data;
   } catch (err) {
+    // 🐛 لاگ خطا به کنسول
+    console.error('❌ خطا:', err);
+
     if (err instanceof ApiError) throw err;
 
     if (err.name === 'AbortError' || err.code === 20) {
