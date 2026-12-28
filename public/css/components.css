@@ -1,0 +1,195 @@
+/* ==========================================================
+   Components: field, button, OTP boxes, toast, success mark
+   ========================================================== */
+
+/* ---------- Field ---------- */
+.field { margin-bottom: 4px; }
+.field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  background: #f7f8fb;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast);
+}
+.input::placeholder { color: #9aa0b2; }
+.input:hover { border-color: var(--line-strong); }
+.input:focus { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 4px var(--box); }
+.input--ltr { direction: ltr; text-align: left; letter-spacing: .04em; }
+
+.field.is-invalid .input { border-color: var(--err); background: var(--err-soft); }
+.field.is-invalid .input:focus { box-shadow: 0 0 0 4px rgba(217, 45, 58, .2); }
+.field.is-invalid .control { animation: shake .35s var(--ease); }
+
+.field__msg { min-height: 24px; padding-top: 2px; font-size: 12.5px; color: var(--err); }
+.field__hint { color: var(--ink-3); }
+
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  margin-top: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  /* hard "shoe-box" shadow: lifts on hover, presses on click */
+  box-shadow: 4px 4px 0 var(--box-deep);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), opacity var(--t-fast);
+}
+.btn:hover:not(:disabled)  { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--box-deep); }
+.btn:active:not(:disabled) { transform: translate(3px, 3px);   box-shadow: 1px 1px 0 var(--box-deep); }
+.btn:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
+.btn:disabled { cursor: not-allowed; opacity: .45; box-shadow: none; }
+
+.btn__spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.btn.is-loading { pointer-events: none; opacity: .9; }
+.btn.is-loading .btn__spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Text-style button (edit phone / resend) */
+.link-btn {
+  padding: 2px 4px;
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--box-deep);
+  cursor: pointer;
+  transition: background-color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast);
+}
+.link-btn:hover:not(:disabled) { background: var(--box-soft); }
+.link-btn:disabled { cursor: not-allowed; opacity: .4; border-bottom-color: var(--line); }
+
+/* ---------- OTP ---------- */
+.otp-hint { color: var(--ink-2); }
+.otp-hint bdi { font-weight: 700; color: var(--ink); letter-spacing: .05em; }
+.otp-edit { margin-top: 6px; }
+
+.otp {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px 0 6px;
+  direction: ltr;                 /* digits always fill left â†’ right */
+}
+.otp__box {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 56px;
+  height: 64px;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+  background: #f7f8fb;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  outline: none;
+  caret-color: transparent;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+              background-color var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.otp__box:hover:not(:disabled) { border-color: var(--line-strong); }
+.otp__box:focus { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 4px var(--box); transform: translateY(-2px); }
+.otp__box.is-filled { background: var(--box-soft); border-color: var(--ink); }
+.otp__box:disabled { opacity: .45; cursor: not-allowed; }
+
+.otp.is-invalid .otp__box { border-color: var(--err); background: var(--err-soft); }
+.otp.is-invalid { animation: shake .4s var(--ease); }
+
+.otp-msg { min-height: 24px; text-align: center; font-size: 13px; color: var(--err); }
+
+.resend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.resend__time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+
+/* ---------- Success ---------- */
+.success { text-align: center; }
+.success__mark { width: 96px; height: 96px; margin: 0 auto 18px; }
+.success__mark circle { fill: var(--box); stroke: var(--ink); stroke-width: 3; }
+.success__mark path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: draw .5s .15s var(--ease) forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.success h1 { font-size: 26px; font-weight: 800; }
+.success p  { margin-top: 6px; color: var(--ink-2); }
+.success .btn { max-width: 280px; margin-inline: auto; margin-top: 26px; text-decoration: none; }
+
+/* ---------- Toast ---------- */
+.toasts {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(92vw, 420px);
+  translate: -50% 0;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px 13px 10px;
+  color: #fff;
+  background: var(--ink);
+  border-inline-start: 6px solid var(--box);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px -16px rgba(16, 17, 20, .6);
+  pointer-events: auto;
+  animation: toast-in .4s var(--ease) both;
+}
+.toast--error   { border-inline-start-color: var(--err); }
+.toast--success { border-inline-start-color: #2fd29a; }
+.toast.is-leaving { animation: toast-out .28s var(--ease) both; }
+.toast__text  { flex: 1; font-size: 14px; line-height: 1.7; }
+.toast__close {
+  width: 28px; height: 28px; padding: 0; font-size: 20px; line-height: 1;
+  color: rgba(255,255,255,.7); background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.toast__close:hover { color: #fff; background: rgba(255,255,255,.14); }
+@keyframes toast-in  { from { opacity: 0; transform: translateY(-16px) scale(.97); } }
+@keyframes toast-out { to   { opacity: 0; transform: translateY(-10px) scale(.97); } }
+
+@media (max-width: 420px) {
+  .otp { gap: 6px; }
+  .otp__box { height: 56px; font-size: 22px; }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت سفارش | جمجمه، فروشگاه کفش</title>
+<link rel="stylesheet" href="./css/buy.css">
+</head>
+<body>
+<main class="card">
+  <form id="f">
+    <h1>ثبت سفارش کفش</h1>
+    <p class="lead">مشخصات و آدرس تحویل را وارد کنید.</p>
+
+    <div class="row">
+      <div>
+        <label for="first">نام</label>
+        <input id="first" name="first" required autocomplete="given-name" placeholder="علی">
+      </div>
+      <div>
+        <label for="last">نام خانوادگی</label>
+        <input id="last" name="last" required autocomplete="family-name" placeholder="رضایی">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="phone"> تلفن همراه</label>
+        <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="09123456789" dir="ltr">
+      </div>
+      <div>
+        <label for="zip">کد پستی </label>
+        <input id="zip" name="zip" required inputmode="numeric" autocomplete="postal-code" placeholder="1234567890" dir="ltr">
+      </div>
+    </div>
+
+    <label for="address">آدرس محل تحویل</label>
+    <textarea id="address" name="address" rows="3" required autocomplete="street-address" placeholder="شهر، خیابان، کوچه، پلاک"></textarea>
+
+    <button>ثبت سفارش</button>
+    <p id="msg" role="status"></p>
+  </form>
+
+  <aside>
+    <div class="brand"> <h2>فروشگاه آنلاین کفش</h2> <span>جمجمه</span></div>
+    <div class="logo" aria-hidden="true">جمجمه</div>
+    <div class="note">
+      <h2>قلب دوم خود را به ما بسپارید</h2>
+      <p>کفش خود را سفارش دهید و درِ خانه تحویل بگیرید.</p>
+    </div>
+  </aside>
+</main>
+<script src="./js/buy.js"></script>
+</body>
+</html>

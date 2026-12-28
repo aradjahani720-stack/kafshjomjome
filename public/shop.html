@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه | جمجمه فروشگاه کفش</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <!-- Header with user info -->
+  <header class="shop-header">
+    <div class="shop-header__content">
+      <div class="shop-header__brand">
+        <h1>🛒 جمجمه | فروشگاه کفش</h1>
+      </div>
+      <div class="shop-header__user">
+        <span class="user-name" id="userName">کاربر</span>
+        <button class="btn-logout" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop">
+    <!-- Hero section -->
+    <section class="shop-hero">
+      <h2>انتخاب کنید، خریداری کنید، لبخند بزنید</h2>
+      <p>بهترین کفش‌ها با بهترین قیمت‌ها</p>
+    </section>
+
+    <!-- Categories -->
+    <nav class="shop-categories" id="tabs" role="tablist" aria-label="دسته‌بندی کفش"></nav>
+
+    <!-- Products Grid -->
+    <section class="shop-container">
+      <div class="shop-grid" id="grid" role="tabpanel"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="shop-footer">
+      <div class="shop-footer__content">
+        <p>✨ کفش جمجمه | با ۱۴ سال سابقه در خدمت شما</p>
+        <p>📞 تماس: ۰۳۱-۳۲۳۴۵۶۷۸</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: Size Selection -->
+  <div class="modal" id="sizeModal" aria-hidden="true">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 id="sizeName"></h2>
+        <button class="modal__close" id="closeSize" aria-label="بستن" type="button">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="sizes" id="sizes" role="radiogroup"></div>
+        <p class="error-msg" id="sizeError" role="alert"></p>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn-primary full" id="confirmSize" type="button">اضافه کردن به سبد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cart -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal__overlay"></div>
+    <div class="modal__content modal__content--wide">
+      <div class="modal__header">
+        <h2>سبد خرید</h2>
+        <button class="modal__close" id="closeCart" aria-label="بستن" type="button">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="cart-list" id="cartList"></div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn-secondary" id="continueShopping" type="button">ادامهٔ خرید</button>
+        <a class="btn btn-primary full" href="./buy.html" target="_blank"
+         id="checkoutBtn" type="button">ثبت سفارش</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Button -->
+  <button class="cart-fab" id="cartFab" type="button">
+    🛒 <span class="cart-badge" id="cartCount">۰</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="./js/guard.js"></script>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>
+
+<!-- <img src="./images/IMG_0400.jpeg" alt=""> -->

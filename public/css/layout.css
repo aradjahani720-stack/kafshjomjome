@@ -1,0 +1,262 @@
+/* ==========================================================
+   Page layout: card (form) on the right in RTL, brand panel on the left.
+   ========================================================== */
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth__shell {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 40px 70px -40px rgba(16, 17, 20, .45), 0 0 0 1px rgba(16, 17, 20, .04);
+  overflow: hidden;
+}
+
+/* ---------- Form side ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 48px 44px;
+}
+
+.progress { display: flex; gap: 8px; }
+.progress__seg {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress__seg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;           /* fills from the right in RTL */
+  transition: transform .5s var(--ease);
+}
+.progress__seg.is-done::after { transform: scaleX(1); }
+.progress__label { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+
+.steps { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; }
+
+.step { display: block; }
+.step.is-entering { animation: step-in var(--t-med) var(--ease) both; }
+@keyframes step-in { from { opacity: 0; transform: translateX(-18px); } }
+
+.step__head { margin-bottom: 24px; }
+.step__head h1 { font-size: 26px; font-weight: 800; line-height: 1.5; }
+.step__head p  { margin-top: 4px; color: var(--ink-2); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ---------- Brand panel ---------- */
+.brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 40px;
+  color: var(--ink);
+  background-color: var(--box);
+  /* "sole tread": repeating zig-zag made from 4 gradients */
+  background-image:
+    linear-gradient(135deg, rgba(16, 17, 20, .1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(16, 17, 20, .1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(16, 17, 20, .1) 25%, transparent 25%),
+    linear-gradient(45deg,  rgba(16, 17, 20, .1) 25%, transparent 25%);
+  background-size: 44px 44px;
+  background-position: 22px 0, 22px 0, 0 0, 0 0;
+}
+
+.brand-panel__top { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand-panel__top span { padding: 2px 12px; background: var(--ink); color: var(--box); border-radius: 99px; font-size: 13px; }
+
+.brand-panel__mark {
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.brand-panel__copy {
+  padding: 20px 22px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius-md);
+}
+.brand-panel__copy h2 { font-size: 20px; font-weight: 800; line-height: 1.6; }
+.brand-panel__copy p  { margin-top: 4px; color: rgba(255,255,255,.75); font-size: 14px; }
+
+@media (max-width: 860px) {
+  *{
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+  }
+  .auth {
+  padding: 0 !important;
+  margin: 0 !important;
+  }
+
+ .auth__shell {
+     display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    /* gap: 111px !important; */
+    width: 80% !important;
+    height: 40vh !important;
+    min-height: 70vh !important;
+ }
+
+  .brand-panel {
+    order: -1 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px !important;
+  }
+
+  .card {
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  }
+  .brand-panel__mark{
+    display: none;
+  }
+  .brand-panel__top{
+    order: -1 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 5px !important;
+  }
+  .brand-panel__top span {
+        padding: 5px 25px !important;
+    background: var(--ink);
+    color: var(--box);
+    border-radius: 99px;
+    font-size: 13px;  
+  }
+   .brand-panel__copy{
+    margin-bottom: 10px !important;
+    padding: 3px !important;
+    width: 90%;
+    margin-right: auto !important;
+    margin-left: auto !important;
+   }
+   .brand-panel__copy h2 , p {
+        font-size: 10px !important;
+    padding: 3px 10px !important;
+   }
+   #firstName{
+    height: auto;
+    padding: 3px 6px 3px 0px !important;
+    width: 80%;
+   }
+   #lastName{
+    height: auto;
+    padding: 3px 6px 3px 0px !important;
+    width: 80%;
+   }
+   .step__head , .field-row {
+    margin-right: 10px !important;
+   }
+   #sendBtn{
+    height: auto;
+    padding: 3px 6px 3px 0px !important;
+    width: 60%;
+   }
+   #detailsForm{
+        display: flex;
+    flex-direction: column;
+    align-items: center;
+   }
+   #phoneField{
+     width: 85%;
+     margin-left: 20px !important;
+   }
+   #phone{
+    padding-left: 10px !important;
+   }
+   #Two_step2{
+        width: 70%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 10px !important;
+   }
+   .step__head p {
+    opacity: 0;
+   }
+   .otp-hint{
+    opacity: 1 !important;
+   }
+   .otp__box{
+    height: 45px !important;
+    max-width: 40px !important; 
+   }
+   #otpGroup{
+    margin-top: 10px !important;
+   }
+   #verifyBtn ::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  border-radius: inherit;
+   }
+   #verifyBtn{
+  position: relative !important;
+  isolation: isolate;
+  width: 50% !important;
+  align-self: center !important;
+  margin-top: 20px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: block !important
+  
+   }
+   .resend{
+    margin: 0 15px !important;
+   }
+   #login__btn ::before {
+      content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  border-radius: inherit;
+   }
+   #login__btn{
+      position: relative !important;
+  isolation: isolate;
+  width: 50% !important;
+  align-self: center !important;
+  margin-top: 20px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: block !important;
+  padding-top: 17px !important;
+  
+   }
+
+}

@@ -1,0 +1,33 @@
+/* ==========================================================
+   Design tokens â€” the single source of truth for colours, sizes, motion.
+   Concept: a shoe-box. Box-yellow + ink-black, hard offset shadows, tread pattern.
+   ========================================================== */
+:root {
+  /* colour */
+  --ink:        #101114;
+  --ink-2:      #4a4f5c;   /* secondary text */
+  --ink-3:      #6d7385;   /* hints (AA contrast on white) */
+  --paper:      #eceef3;   /* page background */
+  --card:       #ffffff;
+  --line:       #d9dce5;
+  --line-strong:#aab0c0;
+  --box:        #ffd23f;   /* shoe-box yellow */
+  --box-soft:   #fff4c6;
+  --box-deep:   #e9b800;
+  --err:        #d92d3a;
+  --err-soft:   #fff1f2;
+  --ok:         #12805c;
+
+  /* shape */
+  --radius-lg: 28px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .18s;
+  --t-med: .35s;
+
+  /* type */
+  --font: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+} 
